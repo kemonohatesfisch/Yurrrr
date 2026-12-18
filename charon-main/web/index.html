@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="Charon Web — a browser-based launcher for Roblox experiences.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>Charon Web</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Charon Web home"><span class="mark">C</span><span>charon<span class="muted">/web</span></span></a>
+      <span class="status"><i></i> BROWSER MODE</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">THE ROBLOX WEB CLIENT, IN YOUR BROWSER</p>
+      <h1>Choose a game.<br><em>Cross the river.</em></h1>
+      <p class="intro">A lightweight, installable launcher for desktop and mobile browsers. Sign in on Roblox, then open an experience using its official web player.</p>
+    </section>
+
+    <section class="panel launch-panel" aria-labelledby="launch-title">
+      <div class="panel-head"><div><p class="eyebrow">EXPERIENCE</p><h2 id="launch-title">Launch a game</h2></div><span class="step">01 / 02</span></div>
+      <form id="launch-form">
+        <label for="place-id">Place ID</label>
+        <div class="input-row"><input id="place-id" name="placeId" inputmode="numeric" autocomplete="off" placeholder="e.g. 2753915549" required pattern="[0-9]+"><button type="submit">Continue <span aria-hidden="true">↗</span></button></div>
+      </form>
+      <div id="game-card" class="game-card hidden" aria-live="polite">
+        <div class="game-art" id="game-art"><span>R</span></div>
+        <div class="game-info"><p class="eyebrow">READY TO OPEN</p><h3 id="game-name">Experience</h3><p id="game-description">Open the official Roblox experience page to continue.</p></div>
+        <a id="game-link" class="primary-link" href="https://www.roblox.com/" target="_blank" rel="noopener">Open on Roblox ↗</a>
+      </div>
+      <p class="hint" id="form-message">You can paste a place ID or a Roblox game URL.</p>
+    </section>
+
+    <section class="grid">
+      <article class="panel account-panel">
+        <p class="eyebrow">ACCOUNT</p><h2>Roblox sign-in</h2>
+        <p id="account-copy">Verify your Roblox account using your own private session cookie and a Worker you control. The cookie is sent only to that Worker for verification and is never saved by this page.</p>
+        <label for="worker-url">Your Cloudflare Worker URL</label>
+        <input id="worker-url" type="url" inputmode="url" autocomplete="url" placeholder="https://your-worker.your-subdomain.workers.dev">
+        <label for="roblox-cookie" style="margin-top:14px">Roblox .ROBLOSECURITY cookie value</label>
+        <input id="roblox-cookie" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste cookie value (not your password)">
+        <p class="hint">Deploy the included <code>worker.js</code> to a private Worker first. Never paste your cookie into a Worker you do not control. The page keeps it in memory only and clears it after verification.</p>
+        <button class="secondary-link" id="cookie-login" type="button">Verify Roblox session ↗</button>
+        <button class="text-button" id="cookie-logout" type="button" hidden>Disconnect and clear</button>
+        <p class="hint" id="cookie-status" role="status">Not connected.</p>
+      </article>
+      <article class="panel compatibility-panel">
+        <p class="eyebrow">RUNTIME</p><h2>Browser compatibility</h2>
+        <ul class="checks"><li><span>Browser launcher</span><b class="good">Ready</b></li><li><span>WebAssembly</span><b id="wasm-status">Checking…</b></li><li><span>WebGPU</span><b id="gpu-status">Checking…</b></li><li><span>Touch input</span><b id="touch-status">Checking…</b></li></ul>
+      </article>
+    </section>
+
+    <aside class="notice"><strong>What this web port does today</strong><p>It provides a browser/PWA launcher and hands gameplay to Roblox's official web player. The original Charon engine is a native Rust host (WebGPU, audio, networking, and Emscripten imports); those native subsystems have not been ported into this site yet. A browser build that embeds Charon's custom runtime is a separate, much larger engineering task.</p></aside>
+    <footer><span>CHARON WEB · COMMUNITY PROJECT</span><a href="https://github.com/kogical/charon" target="_blank" rel="noopener">Original project ↗</a></footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
